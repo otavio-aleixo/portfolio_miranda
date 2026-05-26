@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Miranda Izidro | UGC Creator & TikToker Shop</title>
+  <meta name="description" content="Portfólio de Miranda Izidro, UGC Creator e TikToker Shop especializada em bem-estar, skincare e produtos variados." />
+  <meta name="theme-color" content="#f36b9a">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script async src="https://www.tiktok.com/embed.js"></script>
+
+  <link rel="icon" type="image/png" href="img/favicon.png">
+
+  <style>
+    :root {
+      --bg: #fff7f8;
+      --bg-2: #fff0f4;
+      --text: #2b1d22;
+      --muted: #765f67;
+      --pink: #f36b9a;
+      --pink-2: #ff9fba;
+      --rose: #ffdde7;
+      --gold: #d4a856;
+      --green: #25D366;
+      --card: rgba(255, 255, 255, .78);
+      --border: rgba(243, 107, 154, .22);
+      --shadow: 0 24px 70px rgba(164, 70, 100, .18);
+      --radius: 28px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255, 159, 186, .45), transparent 28%),
+        radial-gradient(circle at 90% 5%, rgba(212, 168, 86, .22), transparent 24%),
+        linear-gradient(135deg, var(--bg), #fff);
+      color: var(--text);
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.22) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, black, transparent 80%);
+      z-index: -3;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 40%, rgba(255, 159, 186, .22), transparent 18%),
+        radial-gradient(circle at 80% 20%, rgba(255, 221, 231, .32), transparent 22%),
+        radial-gradient(circle at 70% 80%, rgba(212, 168, 86, .12), transparent 19%);
+      animation: dreamyBg 16s ease-in-out infinite alternate;
+      z-index: -4;
+    }
+
+    @keyframes dreamyBg {
+      from { transform: translate3d(-2%, -1%, 0) scale(1); }
+      to { transform: translate3d(2%, 1%, 0) scale(1.06); }
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(1180px, calc(100% - 36px)); margin: auto; }
+
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pink-2);
+      box-shadow: 0 0 14px rgba(243, 107, 154, .8);
+      animation: sparkleMove .75s ease-out forwards;
+      z-index: 999;
+    }
+
+    @keyframes sparkleMove {
+      to { transform: translateY(-22px) scale(0); opacity: 0; }
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(255, 247, 248, .72);
+      border-bottom: 1px solid rgba(255,255,255,.75);
+    }
+
+    .nav-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: -.5px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--pink), var(--pink-2));
+      color: white;
+      box-shadow: 0 12px 30px rgba(243, 107, 154, .35);
+      overflow: hidden;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: .92rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--pink); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 0;
+      cursor: pointer;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--pink), #ff7daa);
+      color: white;
+      box-shadow: 0 16px 36px rgba(243, 107, 154, .32);
+      transition: .28s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-120%);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+      transition: .6s;
+    }
+
+    .btn:hover::after { transform: translateX(120%); }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 20px 44px rgba(243, 107, 154, .42); }
+
+    .btn.secondary {
+      background: rgba(255,255,255,.8);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+
+    .whatsapp-btn {
+      background: linear-gradient(135deg,#25D366,#1EBE57) !important;
+      color:#fff !important;
+      border: none !important;
+    }
+
+    .whatsapp-btn:hover {
+      transform: translateY(-4px);
+      box-shadow:0 10px 30px rgba(37,211,102,.35);
+    }
+
+    .hero {
+      position: relative;
+      padding: 86px 0 54px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.03fr .97fr;
+      gap: 54px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.7);
+      border: 1px solid var(--border);
+      color: var(--pink);
+      font-weight: 800;
+      font-size: .82rem;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 40px rgba(243, 107, 154, .08);
+    }
+
+    h1, h2, h3 { font-family: 'Playfair Display', serif; line-height: 1.03; }
+    h1 { font-size: clamp(3.1rem, 7vw, 6.7rem); letter-spacing: -3px; }
+    h1 span { color: var(--pink); position: relative; }
+
+    h1 span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 7px;
+      height: 16px;
+      background: rgba(255,159,186,.35);
+      z-index: -1;
+      border-radius: 99px;
+    }
+
+    .lead {
+      margin: 24px 0 30px;
+      color: var(--muted);
+      font-size: 1.12rem;
+      max-width: 650px;
+      line-height: 1.85;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 34px;
+      max-width: 700px;
+    }
+
+    .stat {
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(255,255,255,.8);
+      box-shadow: 0 16px 40px rgba(164,70,100,.09);
+      transition: .25s ease;
+    }
+
+    .stat:hover { transform: translateY(-5px); }
+    .stat strong { display: block; font-size: 1.55rem; color: var(--text); }
+    .stat small { color: var(--muted); font-weight: 600; }
+
+    .portrait-wrap {
+      position: relative;
+      min-height: 620px;
+      display: grid;
+      place-items: center;
+    }
+
+    .blob {
+      position: absolute;
+      width: 460px;
+      height: 560px;
+      border-radius: 46% 54% 48% 52% / 54% 43% 57% 46%;
+      background: linear-gradient(145deg, #ffd6e3, #fff, #ffdbe8);
+      box-shadow: var(--shadow);
+      animation: floatBlob 8s ease-in-out infinite;
+    }
+
+    @keyframes floatBlob {
+      0%,100% { transform: translateY(0) rotate(-3deg); border-radius: 46% 54% 48% 52% / 54% 43% 57% 46%; }
+      50% { transform: translateY(-18px) rotate(2deg); border-radius: 52% 48% 42% 58% / 47% 55% 45% 53%; }
+    }
+
+    .portrait-card {
+      position: relative;
+      width: min(430px, 92%);
+      border-radius: 36px;
+      overflow: hidden;
+      box-shadow: 0 34px 90px rgba(108, 38, 65, .24);
+      border: 8px solid rgba(255,255,255,.82);
+      transform: rotate(2deg);
+      animation: floatCard 5s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    .creator-badge {
+      position: absolute;
+      top: 22px;
+      left: 22px;
+      z-index: 3;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.78);
+      backdrop-filter: blur(12px);
+      font-weight: 800;
+      color: var(--pink);
+      box-shadow: 0 12px 35px rgba(164,70,100,.14);
+      border: 1px solid rgba(255,255,255,.85);
+      font-size: .84rem;
+    }
+
+    @keyframes floatCard { 50% { transform: rotate(0deg) translateY(-12px); } }
+
+    .floating-tag {
+      position: absolute;
+      padding: 14px 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.82);
+      border: 1px solid rgba(255,255,255,.9);
+      box-shadow: 0 18px 50px rgba(164,70,100,.16);
+      font-weight: 800;
+      backdrop-filter: blur(14px);
+      animation: pulseTag 3.7s ease-in-out infinite;
+      z-index: 4;
+    }
+
+    .tag-1 { top: 78px; right: 22px; }
+    .tag-2 { bottom: 102px; left: 4px; animation-delay: .7s; }
+    .tag-3 { bottom: 28px; right: 50px; animation-delay: 1.2s; }
+    @keyframes pulseTag { 50% { transform: translateY(-10px); } }
+
+    section { padding: 76px 0; }
+
+    .section-head {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 42px;
+    }
+
+    .section-head h2 { font-size: clamp(2.2rem, 4.5vw, 4.1rem); letter-spacing: -1.5px; }
+    .section-head p { color: var(--muted); line-height: 1.8; margin-top: 14px; }
+
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      padding: 28px;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.8);
+      box-shadow: 0 20px 55px rgba(164,70,100,.10);
+      backdrop-filter: blur(16px);
+      transition: .32s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(255,159,186,.25), transparent 42%);
+      opacity: 0;
+      transition: .35s ease;
+    }
+
+    .card:hover::before { opacity: 1; }
+    .card:hover { transform: translateY(-8px); box-shadow: 0 24px 70px rgba(164,70,100,.16); }
+
+    .icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 19px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--rose), white);
+      font-size: 1.65rem;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card h3, .card p { position: relative; z-index: 1; }
+    .card h3 { font-size: 1.55rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); line-height: 1.75; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .about-photo {
+      border-radius: 34px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 8px solid rgba(255,255,255,.72);
+      position: relative;
+    }
+
+    .about-photo::after {
+      content: "✨ creator mood";
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      background: rgba(255,255,255,.78);
+      backdrop-filter: blur(12px);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      color: var(--pink);
+    }
+
+    .about-text {
+      padding: 34px;
+      border-radius: 34px;
+      background: rgba(255,255,255,.68);
+      border: 1px solid rgba(255,255,255,.85);
+      box-shadow: 0 20px 60px rgba(164,70,100,.09);
+    }
+
+    .about-text h2 { font-size: clamp(2.2rem, 4vw, 3.8rem); letter-spacing: -1.3px; margin-bottom: 18px; }
+    .about-text p { color: var(--muted); line-height: 1.9; margin-bottom: 14px; }
+
+    .pill-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+    .pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--pink);
+      font-weight: 800;
+      border: 1px solid var(--border);
+    }
+
+    .highlight-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .highlight {
+      min-height: 150px;
+      padding: 24px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(255,255,255,.78), rgba(255,240,244,.82));
+      border: 1px solid rgba(255,255,255,.88);
+      box-shadow: 0 18px 50px rgba(164,70,100,.08);
+    }
+
+    .highlight strong {
+      display: block;
+      font-size: 1.05rem;
+      margin: 12px 0 6px;
+    }
+
+    .highlight span {
+      font-size: .92rem;
+      color: var(--muted);
+      line-height: 1.65;
+      display: block;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      counter-reset: step;
+    }
+
+    .step {
+      padding: 26px;
+      border-radius: 26px;
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(255,255,255,.8);
+      position: relative;
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: "0" counter(step);
+      display: inline-grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 15px;
+      background: var(--text);
+      color: white;
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    .step h3 { font-size: 1.35rem; margin-bottom: 8px; }
+    .step p { color: var(--muted); line-height: 1.7; font-size: .96rem; }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .video-card {
+      min-height: 540px;
+      border-radius: 38px;
+      background: linear-gradient(145deg, #2b1d22, #4a2634);
+      border: 10px solid #20161a;
+      padding: 14px;
+      box-shadow: 0 28px 70px rgba(43, 29, 34, .24);
+      overflow: hidden;
+      position: relative;
+      transition: .3s ease;
+    }
+
+    .video-card:hover { transform: rotate(-1.5deg) translateY(-8px) scale(1.015); }
+
+    .video-card::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 82px;
+      height: 18px;
+      background: #151012;
+      border-radius: 0 0 18px 18px;
+      z-index: 5;
+    }
+
+    .video-inner {
+      background: #fff;
+      border-radius: 28px;
+      min-height: 510px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      padding-top: 10px;
+    }
+
+    .video-placeholder {
+      height: 510px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 26px;
+      color: var(--muted);
+      background: linear-gradient(135deg, #fff, #fff5f8);
+    }
+
+    .media-kit {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .kit-panel {
+      padding: 34px;
+      border-radius: 34px;
+      background: linear-gradient(135deg, rgba(43,29,34,.96), rgba(102,45,65,.95));
+      color: white;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 30px 80px rgba(43,29,34,.24);
+    }
+
+    .kit-panel::after {
+      content: "";
+      position: absolute;
+      right: -90px;
+      top: -90px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.12);
+    }
+
+    .kit-panel h2 { font-size: clamp(2.1rem, 4vw, 3.8rem); margin-bottom: 16px; }
+    .kit-panel p { color: rgba(255,255,255,.78); line-height: 1.8; margin-bottom: 22px; }
+    .kit-list { list-style: none; display: grid; gap: 12px; }
+
+    .kit-list li {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-weight: 600;
+    }
+
+    .quote {
+      padding: 34px;
+      border-radius: 34px;
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(255,255,255,.86);
+      box-shadow: 0 20px 60px rgba(164,70,100,.10);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .quote p { font-family: 'Playfair Display', serif; font-size: 2rem; line-height: 1.24; }
+    .quote small { margin-top: 18px; color: var(--muted); font-weight: 700; }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .testimonial {
+      padding: 28px;
+      border-radius: 28px;
+      background: rgba(255,255,255,.74);
+      border: 1px solid rgba(255,255,255,.88);
+      box-shadow: 0 20px 55px rgba(164,70,100,.09);
+    }
+
+    .stars {
+      color: var(--gold);
+      margin-bottom: 14px;
+      letter-spacing: 2px;
+    }
+
+    .testimonial p {
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 12px;
+    }
+
+    .testimonial strong {
+      color: var(--text);
+      font-size: .94rem;
+    }
+
+    .contact {
+      text-align: center;
+      padding: 76px 24px;
+      border-radius: 42px;
+      background: linear-gradient(135deg, #ffe2eb, #fff, #fff0f4);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact::before {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(255,159,186,.25);
+      top: -130px;
+      left: -130px;
+    }
+
+    .contact h2 {
+      position: relative;
+      font-size: clamp(2.4rem, 5vw, 4.6rem);
+      margin-bottom: 14px;
+    }
+
+    .contact p {
+      position: relative;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 26px;
+      line-height: 1.8;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #25D366, #1EBE57);
+      color: white;
+      font-size: 1.9rem;
+      box-shadow: 0 18px 42px rgba(37,211,102,.42);
+      z-index: 40;
+      animation: floatWhatsapp 2.8s ease-in-out infinite;
+    }
+
+    @keyframes floatWhatsapp {
+      50% { transform: translateY(-8px); }
+    }
+
+    .music-toggle {
+      position: fixed;
+      left: 22px;
+      bottom: 22px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.85);
+      background: rgba(255,255,255,.82);
+      backdrop-filter: blur(14px);
+      color: var(--pink);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 15px 36px rgba(164,70,100,.16);
+      cursor: pointer;
+      z-index: 40;
+      font-size: 1.1rem;
+    }
+
+    footer {
+      padding: 36px 0 92px;
+      color: var(--muted);
+      text-align: center;
+      font-size: .92rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: .75s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 920px) {
+      .nav-links { display: none; }
+      .hero-grid, .about-grid, .media-kit { grid-template-columns: 1fr; }
+      .portrait-wrap { min-height: 520px; }
+      .cards, .video-grid, .testimonials, .highlight-strip { grid-template-columns: 1fr 1fr; }
+      .timeline { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 620px) {
+      .container { width: min(100% - 24px, 1180px); }
+      .hero { padding-top: 48px; }
+      h1 { letter-spacing: -1.5px; }
+      .stats, .cards, .video-grid, .timeline, .testimonials, .highlight-strip { grid-template-columns: 1fr; }
+      .portrait-wrap { min-height: 460px; }
+      .blob { width: 330px; height: 420px; }
+      .floating-tag { display: none; }
+      .hero-actions .btn { width: 100%; }
+      .video-card { min-height: 490px; }
+      .video-inner, .video-placeholder { min-height: 460px; height: 460px; }
+      .whatsapp-float { width: 56px; height: 56px; right: 16px; bottom: 16px; }
+      .music-toggle { left: 16px; bottom: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand" aria-label="Início">
+        <span class="brand-mark">
+          <img src="img/favicon.png" alt="Miranda" onerror="this.style.display='none'; this.parentElement.textContent='M';">
+        </span>
+        <span>Miranda Izidro</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Menu principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#nichos">Nichos</a>
+        <a href="#videos">TikTok</a>
+        <a href="#midia-kit">Mídia Kit</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <a class="btn" href="https://www.tiktok.com/@mirandaizidro" target="_blank" rel="noopener">
+        <i class="fab fa-tiktok"></i> @mirandaizidro
+      </a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow">✨ UGC Creator • TikToker Shop • Bem-estar</div>
+          <h1>Conteúdos reais que fazem marcas <span>brilharem</span>.</h1>
+          <p class="lead">Miranda Izidro cria vídeos leves, autênticos e estratégicos para marcas de skincare, beleza, bem-estar, achadinhos e produtos variados. Conteúdo com cara de indicação sincera, feito para conectar e vender.</p>
+
+          <div class="hero-actions">
+            <a class="btn" href="https://www.tiktok.com/@mirandaizidro" target="_blank" rel="noopener">
+              <i class="fab fa-tiktok"></i> Ver TikTok
+            </a>
+            <a class="btn secondary whatsapp-btn"
+               href="https://wa.me/553598518644?text=Olá%20Miranda!%20Vi%20seu%20portfólio%20e%20gostaria%20de%20conversar%20sobre%20uma%20parceria."
+               target="_blank" rel="noopener">
+              <i class="fab fa-whatsapp"></i> Enviar proposta
+            </a>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><strong data-count="100">0</strong><small>Vídeos e ideias criativas</small></div>
+            <div class="stat"><strong data-count="4">0</strong><small>Nichos principais</small></div>
+            <div class="stat"><strong data-count="24">0</strong><small>Entrega ágil</small></div>
+          </div>
+        </div>
+
+        <div class="portrait-wrap reveal">
+          <div class="blob"></div>
+          <div class="portrait-card">
+            <div class="creator-badge">✨ UGC Creator</div>
+            <img src="img/perfil1.png" alt="Foto de Miranda Izidro">
+          </div>
+          <div class="floating-tag tag-1">💗 Skincare lover</div>
+          <div class="floating-tag tag-2">🛍️ TikTok Shop</div>
+          <div class="floating-tag tag-3">🎬 Conteúdo real</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="container about-grid">
+        <div class="about-photo reveal">
+          <img src="img/perfil2.png" alt="Miranda Izidro produzindo conteúdo">
+        </div>
+
+        <div class="about-text reveal">
+          <h2>Sobre a Miranda</h2>
+          <p>Com comunicação espontânea e visual delicado, Miranda transforma produtos em experiências desejáveis. Ela apresenta benefícios, formas de uso e detalhes que ajudam o público a confiar na marca.</p>
+          <p>Seu conteúdo combina beleza, rotina, autocuidado e opinião sincera — perfeito para marcas que querem se aproximar de pessoas reais, sem parecer propaganda forçada.</p>
+
+          <div class="pill-list">
+            <span class="pill">Skincare</span>
+            <span class="pill">Bem-estar</span>
+            <span class="pill">Unboxing</span>
+            <span class="pill">Reviews</span>
+            <span class="pill">Achadinhos</span>
+            <span class="pill">TikTok Shop</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="diferenciais">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Por que marcas trabalham com UGC?</h2>
+          <p>O conteúdo parece mais próximo, mais real e mais fácil de consumir. É ideal para apresentar produtos com naturalidade e gerar desejo.</p>
+        </div>
+
+        <div class="highlight-strip">
+          <div class="highlight reveal">💬 <strong>Comunicação natural</strong><span>Linguagem de amiga, sem parecer anúncio forçado.</span></div>
+          <div class="highlight reveal">🎯 <strong>Foco em conversão</strong><span>Demonstração clara do produto e chamada para ação.</span></div>
+          <div class="highlight reveal">✨ <strong>Estética delicada</strong><span>Visual leve, feminino e alinhado a beleza e bem-estar.</span></div>
+          <div class="highlight reveal">📲 <strong>Formato social</strong><span>Vídeos verticais prontos para TikTok, Reels e Shorts.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="nichos">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Conteúdos que ela pode entregar</h2>
+          <p>Formatos pensados para gerar identificação, mostrar valor do produto e incentivar decisão de compra.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card reveal"><div class="icon">🧴</div><h3>Skincare & beleza</h3><p>Rotina de cuidados, aplicação de produtos, textura, resultado visual e experiência de uso.</p></article>
+          <article class="card reveal"><div class="icon">📦</div><h3>Unboxing</h3><p>Abertura de recebidos com primeira impressão, detalhes da embalagem e destaque dos diferenciais.</p></article>
+          <article class="card reveal"><div class="icon">✨</div><h3>Review sincero</h3><p>Vídeos com linguagem natural, mostrando para quem o produto serve e por que vale conhecer.</p></article>
+          <article class="card reveal"><div class="icon">🛒</div><h3>TikTok Shop</h3><p>Conteúdo focado em vitrine, demonstração, desejo e conversão para produtos variados.</p></article>
+          <article class="card reveal"><div class="icon">🌿</div><h3>Bem-estar</h3><p>Produtos e hábitos ligados a autocuidado, rotina leve, casa, conforto e qualidade de vida.</p></article>
+          <article class="card reveal"><div class="icon">🎬</div><h3>Roteiros UGC</h3><p>Gancho forte, demonstração clara, prova social e chamada para ação em vídeos curtos.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="processo">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Processo de criação</h2>
+          <p>Um fluxo simples para transformar briefing em conteúdo bonito, objetivo e pronto para publicar.</p>
+        </div>
+
+        <div class="timeline">
+          <div class="step reveal"><h3>Briefing</h3><p>Entendimento da marca, produto, público e objetivo da campanha.</p></div>
+          <div class="step reveal"><h3>Roteiro</h3><p>Criação de abordagem com gancho, demonstração e chamada para ação.</p></div>
+          <div class="step reveal"><h3>Gravação</h3><p>Captação com estética natural, boa luz e foco nos detalhes do produto.</p></div>
+          <div class="step reveal"><h3>Entrega</h3><p>Conteúdo finalizado para TikTok, Reels, anúncios ou uso institucional.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="videos">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Vídeos em destaque</h2>
+          <p>Uma seleção de conteúdos da Miranda para mostrar estilo, linguagem e presença em vídeo.</p>
+        </div>
+
+        <div class="video-grid" id="videoGrid"></div>
+      </div>
+    </section>
+
+    <section id="midia-kit">
+      <div class="container media-kit">
+        <div class="kit-panel reveal">
+          <h2>Mídia kit para marcas</h2>
+          <p>Ideal para campanhas que precisam de conteúdo autêntico, com estética limpa, linguagem de consumidor real e foco em conversão.</p>
+
+          <ul class="kit-list">
+            <li>✓ Vídeos verticais para TikTok, Reels e Shorts</li>
+            <li>✓ Demonstração de produto e review</li>
+            <li>✓ Conteúdo para tráfego pago</li>
+            <li>✓ Fotos lifestyle e detalhes do produto</li>
+            <li>✓ Roteiro, gravação e edição</li>
+          </ul>
+        </div>
+
+        <div class="quote reveal">
+          <p>“A melhor propaganda é aquela que parece uma recomendação de amiga.”</p>
+          <small>Conteúdo com verdade, estética e intenção.</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="depoimentos">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>O estilo de conteúdo</h2>
+          <p>Leve, bonito, próximo e pensado para marcas que querem entrar na rotina das pessoas de forma natural.</p>
+        </div>
+
+        <div class="testimonials">
+          <div class="testimonial reveal">
+            <div class="stars">★★★★★</div>
+            <p>Conteúdo com aparência real, delicada e fácil de assistir até o final.</p>
+            <strong>Ideal para campanhas de beleza</strong>
+          </div>
+
+          <div class="testimonial reveal">
+            <div class="stars">★★★★★</div>
+            <p>Vídeos com linguagem simples, demonstrando o produto sem exageros.</p>
+            <strong>Perfeito para TikTok Shop</strong>
+          </div>
+
+          <div class="testimonial reveal">
+            <div class="stars">★★★★★</div>
+            <p>Estética feminina, boa presença em vídeo e comunicação de confiança.</p>
+            <strong>UGC com toque pessoal</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container">
+        <div class="contact reveal">
+          <h2>Vamos criar juntas?</h2>
+          <p>Marcas de beleza, autocuidado, bem-estar e produtos variados podem transformar seus lançamentos em conteúdos que encantam e vendem.</p>
+
+          <div class="hero-actions" style="justify-content:center">
+            <a class="btn" href="https://www.tiktok.com/@mirandaizidro" target="_blank" rel="noopener">
+              <i class="fab fa-tiktok"></i> Acessar TikTok
+            </a>
+
+            <a class="btn secondary whatsapp-btn"
+               href="https://wa.me/553598518644?text=Olá%20Miranda!%20Vi%20seu%20portfólio%20e%20gostaria%20de%20conversar%20sobre%20uma%20parceria."
+               target="_blank" rel="noopener">
+              <i class="fab fa-whatsapp"></i> Enviar proposta
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a class="whatsapp-float"
+     href="https://wa.me/553598518644?text=Olá%20Miranda!%20Vi%20seu%20portfólio%20e%20gostaria%20de%20conversar%20sobre%20uma%20parceria."
+     target="_blank" rel="noopener" aria-label="Chamar Miranda no WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <button class="music-toggle" id="musicToggle" aria-label="Ativar ou desativar música ambiente">
+    <i class="fas fa-volume-xmark"></i>
+  </button>
+
+  <audio id="ambientAudio" loop preload="none">
+    <!-- Coloque um arquivo dentro da pasta, exemplo: audio/lofi.mp3 -->
+    <source src="audio/lofi.mp3" type="audio/mpeg">
+  </audio>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Miranda Izidro • UGC Creator & TikToker Shop</div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('active'), index * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .14 });
+
+    reveals.forEach(el => observer.observe(el));
+
+    const counters = document.querySelectorAll('[data-count]');
+    let countersStarted = false;
+
+    function startCounters() {
+      if (countersStarted) return;
+      countersStarted = true;
+
+      counters.forEach(counter => {
+        const target = Number(counter.dataset.count);
+        let current = 0;
+        const increment = Math.max(1, target / 44);
+
+        const update = () => {
+          current += increment;
+
+          if (current < target) {
+            counter.textContent = Math.ceil(current);
+            requestAnimationFrame(update);
+          } else {
+            counter.textContent = target + '+';
+          }
+        };
+
+        update();
+      });
+    }
+
+    const stats = document.querySelector('.stats');
+    const statsObserver = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) startCounters();
+    }, { threshold: .35 });
+
+    if (stats) statsObserver.observe(stats);
+
+    const tiktokVideos = [
+      'https://www.tiktok.com/@mirandaizidro/video/7643988161831456007',
+      'https://www.tiktok.com/@mirandaizidro/video/7635840978934402311',
+      'https://www.tiktok.com/@mirandaizidro/video/7637195305355693319'
+    ];
+
+    const videoGrid = document.getElementById('videoGrid');
+
+    function getTikTokId(url) {
+      const match = url.match(/video\/(\d+)/);
+      return match ? match[1] : null;
+    }
+
+    if (tiktokVideos.length) {
+      tiktokVideos.forEach(url => {
+        const id = getTikTokId(url);
+        const card = document.createElement('div');
+        card.className = 'video-card reveal active';
+
+        card.innerHTML = id ? `
+          <div class="video-inner">
+            <blockquote class="tiktok-embed" cite="${url}" data-video-id="${id}" style="max-width: 605px;min-width: 250px;">
+              <section><a target="_blank" rel="noopener" href="${url}">Ver vídeo no TikTok</a></section>
+            </blockquote>
+          </div>
+        ` : `
+          <div class="video-inner">
+            <div class="video-placeholder">Link inválido do TikTok.</div>
+          </div>
+        `;
+
+        videoGrid.appendChild(card);
+      });
+
+      setTimeout(() => {
+        if (window.tiktokEmbedLoad) window.tiktokEmbedLoad();
+      }, 500);
+    } else {
+      for (let i = 0; i < 3; i++) {
+        const card = document.createElement('div');
+        card.className = 'video-card reveal active';
+        card.innerHTML = `
+          <div class="video-inner">
+            <div class="video-placeholder">
+              <div>
+                <h3 style="font-family:Poppins,sans-serif;margin-bottom:10px;color:#2b1d22">Vídeo em destaque</h3>
+                <p>Cole o link de um vídeo no array <strong>tiktokVideos</strong> para ele aparecer aqui automaticamente.</p>
+                <br>
+                <a class="btn" href="https://www.tiktok.com/@mirandaizidro" target="_blank" rel="noopener">Abrir TikTok</a>
+              </div>
+            </div>
+          </div>`;
+        videoGrid.appendChild(card);
+      }
+    }
+
+    const audio = document.getElementById('ambientAudio');
+    const musicToggle = document.getElementById('musicToggle');
+    let musicPlaying = false;
+
+    musicToggle.addEventListener('click', async () => {
+      try {
+        if (!musicPlaying) {
+          await audio.play();
+          musicPlaying = true;
+          musicToggle.innerHTML = '<i class="fas fa-volume-high"></i>';
+        } else {
+          audio.pause();
+          musicPlaying = false;
+          musicToggle.innerHTML = '<i class="fas fa-volume-xmark"></i>';
+        }
+      } catch (error) {
+        alert('Para usar a música, coloque um arquivo em audio/lofi.mp3 dentro da pasta do projeto.');
+      }
+    });
+
+    let sparkleEnabled = true;
+    let lastSparkle = 0;
+
+    document.addEventListener('mousemove', (event) => {
+      if (!sparkleEnabled || window.innerWidth < 768) return;
+
+      const now = Date.now();
+      if (now - lastSparkle < 55) return;
+      lastSparkle = now;
+
+      const sparkle = document.createElement('span');
+      sparkle.className = 'sparkle';
+      sparkle.style.left = event.clientX + 'px';
+      sparkle.style.top = event.clientY + 'px';
+
+      document.body.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 800);
+    });
+  </script>
+</body>
+</html>
