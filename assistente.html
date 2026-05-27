@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Assistente IA | Miranda Izidro</title>
+  <meta name="description" content="Assistente de IA para TikTok Shop, UGC, roteiros, análise de perfil, ideias de vídeos e estratégias de conteúdo." />
+  <meta name="theme-color" content="#f36b9a">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+
+  <style>
+    :root {
+      --bg: #fff7f8;
+      --text: #2b1d22;
+      --muted: #765f67;
+      --pink: #f36b9a;
+      --pink-2: #ff9fba;
+      --rose: #ffdde7;
+      --gold: #d4a856;
+      --green: #25D366;
+      --card: rgba(255,255,255,.78);
+      --border: rgba(243,107,154,.22);
+      --shadow: 0 24px 70px rgba(164,70,100,.18);
+      --radius: 28px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 8%, rgba(255,159,186,.50), transparent 28%),
+        radial-gradient(circle at 88% 10%, rgba(212,168,86,.22), transparent 22%),
+        radial-gradient(circle at 45% 96%, rgba(255,221,231,.55), transparent 30%),
+        linear-gradient(135deg, var(--bg), #fff);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.25) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, black, transparent 82%);
+      z-index: -3;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 40%, rgba(255,159,186,.20), transparent 18%),
+        radial-gradient(circle at 80% 20%, rgba(255,221,231,.32), transparent 22%),
+        radial-gradient(circle at 70% 80%, rgba(212,168,86,.12), transparent 19%);
+      animation: dreamyBg 16s ease-in-out infinite alternate;
+      z-index: -4;
+    }
+
+    @keyframes dreamyBg {
+      from { transform: translate3d(-2%, -1%, 0) scale(1); }
+      to { transform: translate3d(2%, 1%, 0) scale(1.06); }
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1180px, calc(100% - 36px));
+      margin: auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(18px);
+      background: rgba(255,247,248,.75);
+      border-bottom: 1px solid rgba(255,255,255,.78);
+    }
+
+    .nav-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: -.4px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: white;
+      background: linear-gradient(135deg, var(--pink), var(--pink-2));
+      box-shadow: 0 12px 30px rgba(243,107,154,.35);
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: .92rem;
+    }
+
+    .nav-links a:hover { color: var(--pink); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 0;
+      cursor: pointer;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--pink), #ff7daa);
+      color: white;
+      box-shadow: 0 16px 36px rgba(243,107,154,.32);
+      transition: .28s ease;
+      font-family: inherit;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-120%);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.36), transparent);
+      transition: .6s;
+    }
+
+    .btn:hover::after { transform: translateX(120%); }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 44px rgba(243,107,154,.42);
+    }
+
+    .btn.secondary {
+      background: rgba(255,255,255,.82);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+
+    .whatsapp-btn {
+      background: linear-gradient(135deg,#25D366,#1EBE57) !important;
+      color: #fff !important;
+      border: none !important;
+    }
+
+    .hero {
+      padding: 78px 0 42px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.74);
+      border: 1px solid var(--border);
+      color: var(--pink);
+      font-weight: 800;
+      font-size: .82rem;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 40px rgba(243,107,154,.08);
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      line-height: 1.03;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 6vw, 5.9rem);
+      letter-spacing: -2.8px;
+      margin-bottom: 22px;
+    }
+
+    h1 span {
+      color: var(--pink);
+      position: relative;
+    }
+
+    h1 span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 7px;
+      height: 16px;
+      background: rgba(255,159,186,.35);
+      border-radius: 999px;
+      z-index: -1;
+    }
+
+    .lead {
+      color: var(--muted);
+      line-height: 1.85;
+      font-size: 1.08rem;
+      max-width: 640px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .mini-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .mini-card {
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.74);
+      border: 1px solid rgba(255,255,255,.86);
+      box-shadow: 0 16px 40px rgba(164,70,100,.08);
+      transition: .25s ease;
+    }
+
+    .mini-card:hover { transform: translateY(-5px); }
+
+    .mini-card strong {
+      display: block;
+      margin: 8px 0 4px;
+    }
+
+    .mini-card small {
+      color: var(--muted);
+      line-height: 1.5;
+      display: block;
+    }
+
+    .assistant-panel {
+      border-radius: 38px;
+      padding: 18px;
+      background: rgba(255,255,255,.60);
+      border: 1px solid rgba(255,255,255,.9);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .assistant-panel::before {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      top: -100px;
+      right: -90px;
+      background: rgba(255,159,186,.25);
+    }
+
+    .assistant-panel::after {
+      content: "✨";
+      position: absolute;
+      left: 22px;
+      top: 18px;
+      font-size: 2rem;
+      animation: floatIcon 3.4s ease-in-out infinite;
+    }
+
+    @keyframes floatIcon {
+      50% { transform: translateY(-8px) rotate(8deg); }
+    }
+
+    .assistant-box {
+      position: relative;
+      border-radius: 30px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid rgba(243,107,154,.15);
+    }
+
+    .assistant-head {
+      padding: 20px;
+      color: white;
+      background: linear-gradient(135deg, #2b1d22, #6b3048);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .assistant-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 19px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--pink), var(--pink-2));
+      font-size: 1.45rem;
+      flex: 0 0 auto;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,.65);
+    }
+
+    .assistant-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .assistant-head strong { display: block; }
+
+    .assistant-head span {
+      color: rgba(255,255,255,.76);
+      font-size: .84rem;
+    }
+
+    .tools {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 16px;
+      background: #fff7f9;
+      border-bottom: 1px solid rgba(243,107,154,.12);
+    }
+
+    .tool {
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--text);
+      border-radius: 18px;
+      padding: 12px 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: .78rem;
+      transition: .2s ease;
+    }
+
+    .tool:hover, .tool.active {
+      background: linear-gradient(135deg, var(--pink), #ff7daa);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(243,107,154,.24);
+    }
+
+    .chat-area {
+      height: 430px;
+      overflow-y: auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background:
+        radial-gradient(circle at 8% 0%, rgba(255,159,186,.15), transparent 30%),
+        linear-gradient(180deg, #fff, #fff9fb);
+    }
+
+    .msg {
+      max-width: 88%;
+      padding: 14px 16px;
+      border-radius: 22px;
+      line-height: 1.65;
+      font-size: .93rem;
+      white-space: pre-wrap;
+      animation: msgIn .22s ease;
+    }
+
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: white;
+      border: 1px solid rgba(243,107,154,.16);
+      color: var(--text);
+      border-bottom-left-radius: 7px;
+      box-shadow: 0 10px 26px rgba(164,70,100,.08);
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, var(--pink), #ff7daa);
+      color: white;
+      border-bottom-right-radius: 7px;
+      box-shadow: 0 12px 28px rgba(243,107,154,.22);
+    }
+
+    .composer {
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+      background: white;
+      border-top: 1px solid rgba(243,107,154,.12);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 96px;
+      resize: vertical;
+      border: 1px solid rgba(243,107,154,.24);
+      border-radius: 22px;
+      outline: none;
+      padding: 16px;
+      font-family: inherit;
+      color: var(--text);
+      line-height: 1.65;
+      background: #fff7f9;
+    }
+
+    textarea:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 4px rgba(243,107,154,.11);
+    }
+
+    .composer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .current-mode {
+      color: var(--muted);
+      font-size: .88rem;
+      font-weight: 700;
+    }
+
+    .typing {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .typing i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--pink);
+      display: block;
+      animation: typing .9s infinite ease-in-out;
+    }
+
+    .typing i:nth-child(2) { animation-delay: .15s; }
+    .typing i:nth-child(3) { animation-delay: .3s; }
+
+    @keyframes typing {
+      0%, 80%, 100% { transform: translateY(0); opacity: .45; }
+      40% { transform: translateY(-5px); opacity: 1; }
+    }
+
+    section { padding: 64px 0; }
+
+    .section-head {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 38px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.1rem, 4vw, 3.7rem);
+      letter-spacing: -1.3px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-top: 14px;
+    }
+
+    .resources {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .resource {
+      padding: 28px;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.86);
+      box-shadow: 0 20px 55px rgba(164,70,100,.09);
+      backdrop-filter: blur(16px);
+      transition: .28s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .resource::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(255,159,186,.24), transparent 42%);
+      opacity: 0;
+      transition: .3s ease;
+    }
+
+    .resource:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 24px 70px rgba(164,70,100,.15);
+    }
+
+    .resource:hover::before { opacity: 1; }
+
+    .resource i, .resource h3, .resource p { position: relative; z-index: 1; }
+
+    .resource i {
+      width: 54px;
+      height: 54px;
+      border-radius: 19px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--rose), white);
+      color: var(--pink);
+      font-size: 1.35rem;
+      margin-bottom: 18px;
+    }
+
+    .resource h3 {
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+    }
+
+    .resource p {
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .prompt-box {
+      border-radius: 34px;
+      background: linear-gradient(135deg, rgba(43,29,34,.96), rgba(102,45,65,.95));
+      color: white;
+      padding: 34px;
+      box-shadow: 0 30px 80px rgba(43,29,34,.24);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .prompt-box::after {
+      content: "";
+      position: absolute;
+      right: -100px;
+      top: -100px;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.12);
+    }
+
+    .prompt-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .prompt-chip {
+      padding: 16px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.16);
+      color: rgba(255,255,255,.86);
+      cursor: pointer;
+      transition: .2s ease;
+      line-height: 1.6;
+      font-size: .9rem;
+    }
+
+    .prompt-chip:hover {
+      transform: translateY(-4px);
+      background: rgba(255,255,255,.16);
+    }
+
+    .contact-card {
+      text-align: center;
+      padding: 64px 24px;
+      border-radius: 42px;
+      background: linear-gradient(135deg, #ffe2eb, #fff, #fff0f4);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-card h2 {
+      font-size: clamp(2.3rem, 4.5vw, 4.2rem);
+      margin-bottom: 14px;
+    }
+
+    .contact-card p {
+      max-width: 690px;
+      margin: 0 auto 26px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pink-2);
+      box-shadow: 0 0 14px rgba(243,107,154,.8);
+      animation: sparkleMove .75s ease-out forwards;
+      z-index: 999;
+    }
+
+    @keyframes sparkleMove {
+      to { transform: translateY(-22px) scale(0); opacity: 0; }
+    }
+
+    footer {
+      padding: 38px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .resources { grid-template-columns: 1fr 1fr; }
+      .prompt-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .container { width: min(100% - 24px, 1180px); }
+      .nav-inner { align-items: flex-start; flex-direction: column; padding: 14px 0; }
+      .nav-links { display: none; }
+      .hero { padding-top: 44px; }
+      h1 { letter-spacing: -1.5px; }
+      .mini-cards, .resources, .prompt-grid { grid-template-columns: 1fr; }
+      .tools { grid-template-columns: 1fr 1fr; }
+      .chat-area { height: 390px; }
+      .composer-row .btn { width: 100%; }
+      .hero-actions .btn { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">
+          <img src="img/favicon.png" alt="Miranda" onerror="this.style.display='none'; this.parentElement.textContent='M';">
+        </span>
+        <span>Miranda IA</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Menu principal">
+        <a href="#assistente">Assistente</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#prompts">Prompts</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <a class="btn secondary" href="index.html">
+        <i class="fas fa-arrow-left"></i> Portfólio
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">✨ IA para TikTok Shop • UGC • Roteiros</div>
+          <h1>Seu laboratório criativo para vídeos que <span>conectam</span>.</h1>
+          <p class="lead">
+            Uma página especial da Miranda para ajudar criadores, lojistas e marcas a criarem ideias, roteiros, CTAs, bios e estratégias para TikTok Shop, UGC, Reels e Shorts.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#assistente" class="btn">
+              <i class="fas fa-wand-magic-sparkles"></i> Usar assistente
+            </a>
+            <a href="#prompts" class="btn secondary">
+              Ver exemplos
+            </a>
+          </div>
+
+          <div class="mini-cards">
+            <div class="mini-card">🎬 <strong>Roteiros prontos</strong><small>Gancho, cenas, falas e CTA.</small></div>
+            <div class="mini-card">📈 <strong>Ideias estratégicas</strong><small>Conteúdos para testar e vender.</small></div>
+            <div class="mini-card">🛍️ <strong>TikTok Shop</strong><small>Ângulos para produtos e vitrines.</small></div>
+          </div>
+        </div>
+
+        <div class="assistant-panel" id="assistente">
+          <div class="assistant-box">
+            <div class="assistant-head">
+              <div class="assistant-avatar">
+                <img src="img/favicon.png" alt="Miranda IA" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=&quot;fas fa-wand-magic-sparkles&quot;></i>';">
+              </div>
+              <div>
+                <strong>Assistente Criativo da Miranda</strong>
+                <span>Escolha um modo e envie sua ideia, produto ou perfil.</span>
+              </div>
+            </div>
+
+            <div class="tools">
+              <button class="tool active" data-mode="chat">Dúvidas</button>
+              <button class="tool" data-mode="roteiro">Roteiro</button>
+              <button class="tool" data-mode="tendencias">Tendências</button>
+              <button class="tool" data-mode="perfil">Analisar perfil</button>
+              <button class="tool" data-mode="calendario">Calendário</button>
+              <button class="tool" data-mode="produto">Produto</button>
+              <button class="tool" data-mode="bio">Bio</button>
+              <button class="tool" data-mode="legenda">Legenda/CTA</button>
+            </div>
+
+            <div class="chat-area" id="chatArea">
+              <div class="msg bot">Oi! ✨ Eu sou o assistente criativo da Miranda. Escolha uma opção acima e me diga o que você precisa. Posso criar roteiros, ideias de vídeos, analisar perfil, montar calendário e sugerir CTAs para TikTok Shop e UGC.</div>
+            </div>
+
+            <form class="composer" id="iaForm">
+              <textarea id="mensagem" maxlength="2500" placeholder="Exemplo: Tenho um hidratante facial para pele seca. Crie 3 roteiros para TikTok Shop com gancho forte."></textarea>
+
+              <div class="composer-row">
+                <div class="current-mode" id="currentMode">Modo atual: Dúvidas gerais</div>
+                <button class="btn" type="submit" id="sendBtn">
+                  <i class="fas fa-paper-plane"></i> Gerar resposta
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="recursos">
+      <div class="container">
+        <div class="section-head">
+          <h2>O que essa IA pode fazer?</h2>
+          <p>Uma central criativa para transformar ideias simples em conteúdos com mais clareza, intenção e chance de gerar conexão.</p>
+        </div>
+
+        <div class="resources">
+          <article class="resource">
+            <i class="fas fa-video"></i>
+            <h3>Roteiros para vídeos</h3>
+            <p>Cria estrutura com gancho, cenas, fala sugerida, texto na tela e chamada para ação.</p>
+          </article>
+
+          <article class="resource">
+            <i class="fas fa-chart-line"></i>
+            <h3>Tendências e ideias</h3>
+            <p>Sugere formatos de conteúdo, ângulos criativos e adaptações para diferentes nichos.</p>
+          </article>
+
+          <article class="resource">
+            <i class="fas fa-user-check"></i>
+            <h3>Análise de perfil</h3>
+            <p>Ajuda a identificar pontos fortes, melhorias na bio, posicionamento e próximos conteúdos.</p>
+          </article>
+
+          <article class="resource">
+            <i class="fas fa-calendar-days"></i>
+            <h3>Calendário de conteúdo</h3>
+            <p>Monta sequência de posts com objetivo, tema e sugestão de abordagem para cada vídeo.</p>
+          </article>
+
+          <article class="resource">
+            <i class="fas fa-bag-shopping"></i>
+            <h3>Análise de produto</h3>
+            <p>Encontra dores, benefícios, objeções, demonstrações e ângulos de venda para o produto.</p>
+          </article>
+
+          <article class="resource">
+            <i class="fas fa-pen-nib"></i>
+            <h3>Bio, legenda e CTA</h3>
+            <p>Cria textos curtos e estratégicos para perfil, vídeos, descrições e chamadas para ação.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="prompts">
+      <div class="container">
+        <div class="prompt-box">
+          <div class="section-head" style="margin-bottom:0;color:white;">
+            <h2>Prompts rápidos para testar</h2>
+            <p style="color:rgba(255,255,255,.78);">Clique em um exemplo para enviar direto ao assistente.</p>
+          </div>
+
+          <div class="prompt-grid">
+            <button class="prompt-chip" data-prompt="Crie 5 ideias de vídeos para uma creator de skincare divulgar produtos no TikTok Shop.">
+              Crie 5 ideias de vídeos para skincare no TikTok Shop.
+            </button>
+
+            <button class="prompt-chip" data-prompt="Tenho um produto de beleza e quero criar um vídeo curto. Monte um roteiro com gancho, cenas, fala sugerida, texto na tela e CTA.">
+              Monte um roteiro completo para produto de beleza.
+            </button>
+
+            <button class="prompt-chip" data-prompt="Analise meu perfil como UGC Creator. Minha bio é: [cole sua bio]. Meu nicho é: [cole seu nicho]. Quero atrair marcas.">
+              Analise meu perfil como UGC Creator.
+            </button>
+
+            <button class="prompt-chip" data-prompt="Crie um calendário de conteúdo de 7 dias para TikTok Shop no nicho de beleza e bem-estar.">
+              Crie calendário de conteúdo de 7 dias.
+            </button>
+
+            <button class="prompt-chip" data-prompt="Crie 10 CTAs para vídeos de unboxing e review de produtos variados.">
+              Crie CTAs para unboxing e review.
+            </button>
+
+            <button class="prompt-chip" data-prompt="Me ajude a melhorar minha bio para atrair parcerias com marcas. Sou creator de skincare, lifestyle e achadinhos.">
+              Melhore minha bio para atrair marcas.
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container">
+        <div class="contact-card">
+          <h2>Quer conteúdo feito pela Miranda?</h2>
+          <p>
+            A IA ajuda com ideias, mas a Miranda transforma estratégia em conteúdo real, bonito e pronto para marcas usarem em campanhas.
+          </p>
+
+          <div class="hero-actions" style="justify-content:center">
+            <a class="btn" href="https://www.tiktok.com/@mirandaizidro" target="_blank" rel="noopener">
+              <i class="fab fa-tiktok"></i> Ver TikTok
+            </a>
+
+            <a class="btn whatsapp-btn"
+               href="https://wa.me/553598518644?text=Olá%20Miranda!%20Vi%20sua%20página%20de%20IA%20e%20gostaria%20de%20conversar%20sobre%20uma%20parceria."
+               target="_blank" rel="noopener">
+              <i class="fab fa-whatsapp"></i> Falar sobre parceria
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Miranda Izidro • IA para TikTok Shop & UGC</div>
+  </footer>
+
+  <script>
+    const API_URL = "https://sistema.hospitalvazmonteiro.com.br:8080/api/ia.php";
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const tools = document.querySelectorAll('.tool');
+    const currentMode = document.getElementById('currentMode');
+    const chatArea = document.getElementById('chatArea');
+    const form = document.getElementById('iaForm');
+    const mensagem = document.getElementById('mensagem');
+    const sendBtn = document.getElementById('sendBtn');
+    const promptChips = document.querySelectorAll('.prompt-chip');
+
+    let modoAtual = 'chat';
+
+    const nomesModo = {
+      chat: 'Dúvidas gerais',
+      roteiro: 'Criação de roteiro',
+      tendencias: 'Tendências de vídeo',
+      perfil: 'Análise de perfil',
+      calendario: 'Calendário de conteúdo',
+      produto: 'Análise de produto',
+      bio: 'Criação de bio',
+      legenda: 'Legenda e CTA'
+    };
+
+    const placeholders = {
+      chat: 'Exemplo: Como começar no TikTok Shop como creator?',
+      roteiro: 'Exemplo: Tenho um hidratante facial para pele seca. Crie 3 roteiros curtos com gancho forte.',
+      tendencias: 'Exemplo: Sugira tendências de vídeo para skincare e produtos de beleza.',
+      perfil: 'Cole aqui informações do perfil: bio, nicho, tipo de conteúdo, pontos que quer melhorar...',
+      calendario: 'Exemplo: Monte um calendário de 7 dias para uma creator de skincare e bem-estar.',
+      produto: 'Exemplo: Produto: sérum facial vitamina C. Público: mulheres 25+. Quero vender no TikTok Shop.',
+      bio: 'Exemplo: Sou creator de beleza, skincare e achadinhos. Quero uma bio profissional para parcerias.',
+      legenda: 'Exemplo: Crie 10 legendas e CTAs para um vídeo de unboxing de produto de beleza.'
+    };
+
+    function addMsg(texto, tipo = 'bot') {
+      const div = document.createElement('div');
+      div.className = 'msg ' + tipo;
+      div.textContent = texto;
+      chatArea.appendChild(div);
+      chatArea.scrollTop = chatArea.scrollHeight;
+      return div;
+    }
+
+    function addTyping() {
+      const div = document.createElement('div');
+      div.className = 'msg bot';
+      div.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
+      chatArea.appendChild(div);
+      chatArea.scrollTop = chatArea.scrollHeight;
+      return div;
+    }
+
+    function setMode(mode) {
+      modoAtual = mode;
+      tools.forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+      currentMode.textContent = 'Modo atual: ' + nomesModo[modoAtual];
+      mensagem.placeholder = placeholders[modoAtual];
+    }
+
+    tools.forEach(btn => {
+      btn.addEventListener('click', () => {
+        setMode(btn.dataset.mode);
+        addMsg('Modo selecionado: ' + nomesModo[modoAtual] + '. Agora me envie as informações para eu gerar a resposta ✨', 'bot');
+      });
+    });
+
+    async function enviarMensagem(textoManual = '') {
+      const texto = (textoManual || mensagem.value).trim();
+
+      if (!texto) {
+        addMsg('Digite uma pergunta, produto, ideia ou perfil para eu analisar ✨', 'bot');
+        return;
+      }
+
+      addMsg(texto, 'user');
+      mensagem.value = '';
+      mensagem.disabled = true;
+      sendBtn.disabled = true;
+
+      const typing = addTyping();
+
+      try {
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            tipo: modoAtual,
+            mensagem: texto
+          })
+        });
+
+        const data = await response.json();
+        typing.remove();
+
+        if (!response.ok || !data.ok) {
+          addMsg(data.erro || 'Não consegui gerar resposta agora. Tente novamente.', 'bot');
+          return;
+        }
+
+        addMsg(data.resposta, 'bot');
+
+      } catch (error) {
+        typing.remove();
+        addMsg('Não consegui conectar à IA agora. Verifique se a API está online e com CORS liberado.', 'bot');
+      } finally {
+        mensagem.disabled = false;
+        sendBtn.disabled = false;
+        mensagem.focus();
+      }
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      enviarMensagem();
+    });
+
+    promptChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const text = chip.dataset.prompt;
+        document.getElementById('assistente').scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+        if (text.toLowerCase().includes('roteiro')) setMode('roteiro');
+        else if (text.toLowerCase().includes('perfil')) setMode('perfil');
+        else if (text.toLowerCase().includes('calendário')) setMode('calendario');
+        else if (text.toLowerCase().includes('bio')) setMode('bio');
+        else if (text.toLowerCase().includes('cta')) setMode('legenda');
+        else setMode('tendencias');
+
+        setTimeout(() => enviarMensagem(text), 450);
+      });
+    });
+
+    let lastSparkle = 0;
+
+    document.addEventListener('mousemove', (event) => {
+      if (window.innerWidth < 768) return;
+
+      const now = Date.now();
+      if (now - lastSparkle < 55) return;
+      lastSparkle = now;
+
+      const sparkle = document.createElement('span');
+      sparkle.className = 'sparkle';
+      sparkle.style.left = event.clientX + 'px';
+      sparkle.style.top = event.clientY + 'px';
+
+      document.body.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 800);
+    });
+  </script>
+</body>
+</html>
