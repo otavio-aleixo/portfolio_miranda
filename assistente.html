@@ -902,7 +902,53 @@
   </footer>
 
   <script>
-    const API_URL = "https://sistema.hospitalvazmonteiro.com.br:8080/api/ia.php";
+    const GROQ_API_KEY = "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";
+    const GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions";
+
+    const contextosIA = {
+      chat: "Responda dúvidas gerais sobre TikTok Shop, UGC, marketing de influência, conteúdo curto, vendas por vídeo e criação de conteúdo.",
+      roteiro: "Crie roteiros de vídeos curtos para TikTok Shop, Reels ou Shorts. Sempre entregue: gancho inicial, cena a cena, fala sugerida, texto na tela e CTA final.",
+      tendencias: "Sugira tendências e ideias criativas para vídeos de TikTok Shop e UGC. Foque em formatos, ganchos, estilos de gravação e tipos de conteúdo que costumam performar bem.",
+      perfil: "Analise perfis de criadores ou marcas com base nas informações fornecidas. Avalie posicionamento, bio, nicho, tipos de conteúdo, pontos fortes, melhorias e próximos passos.",
+      calendario: "Crie um calendário de conteúdo para TikTok Shop/UGC com ideias práticas, frequência, tema, gancho e objetivo de cada vídeo.",
+      produto: "Analise um produto para venda em vídeo. Entregue público-alvo, promessa principal, dores, benefícios, ângulos de conteúdo, objeções e ideias de demonstração.",
+      bio: "Crie ou melhore uma bio para TikTok/Instagram com foco em UGC, TikTok Shop, autoridade, clareza e contato comercial.",
+      legenda: "Crie legendas, títulos e CTAs para vídeos curtos, com foco em retenção, clique, curiosidade e venda."
+    };
+
+    function montarSystemPrompt(modo) {
+      const instrucaoTipo = contextosIA[modo] || contextosIA.chat;
+
+      return `
+Você é o Assistente Criativo da Miranda Izidro.
+
+Você ajuda criadores, influenciadores, lojistas e marcas com:
+- TikTok Shop
+- UGC Creator
+- vídeos curtos
+- roteiro de vídeos
+- análise de perfil
+- ideias de conteúdo
+- calendário editorial
+- bio, legenda e CTA
+- estratégias para vender e atrair parcerias
+
+Contexto da tarefa:
+${instrucaoTipo}
+
+Regras:
+- Responda sempre em português do Brasil.
+- Seja prático, moderno, criativo e direto.
+- Use linguagem fácil, sem enrolar.
+- Organize a resposta com títulos, listas e exemplos.
+- Não invente seguidores, valores, métricas ou resultados garantidos.
+- Quando falar de tendências, explique como adaptar ao nicho.
+- Quando criar roteiro, escreva falas prontas para gravação.
+- Quando analisar perfil, diga que a análise depende das informações enviadas.
+- Incentive testes, consistência e melhoria contínua.
+- Não responda assuntos fora de marketing, conteúdo, UGC, TikTok Shop ou criação digital.
+`;
+    }
 
     document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -986,30 +1032,44 @@
       const typing = addTyping();
 
       try {
-        const response = await fetch(API_URL, {
+        const response = await fetch(GROQ_API_URL, {
           method: 'POST',
           headers: {
-            'Content-Type': 'application/json'
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${GROQ_API_KEY}`
           },
           body: JSON.stringify({
-            tipo: modoAtual,
-            mensagem: texto
+            model: 'llama-3.1-8b-instant',
+            messages: [
+              {
+                role: 'system',
+                content: montarSystemPrompt(modoAtual)
+              },
+              {
+                role: 'user',
+                content: texto
+              }
+            ],
+            temperature: 0.75,
+            max_tokens: 1100
           })
         });
 
         const data = await response.json();
         typing.remove();
 
-        if (!response.ok || !data.ok) {
-          addMsg(data.erro || 'Não consegui gerar resposta agora. Tente novamente.', 'bot');
+        if (!response.ok) {
+          console.error(data);
+          addMsg('Não consegui gerar resposta agora. Verifique a chave da Groq ou tente novamente.', 'bot');
           return;
         }
 
-        addMsg(data.resposta, 'bot');
+        const resposta = data?.choices?.[0]?.message?.content || 'Não consegui gerar uma resposta agora. Tente novamente.';
+        addMsg(resposta, 'bot');
 
       } catch (error) {
         typing.remove();
-        addMsg('Não consegui conectar à IA agora. Verifique se a API está online e com CORS liberado.', 'bot');
+        addMsg('Não consegui conectar à IA agora. Verifique sua internet, a chave da Groq ou tente novamente.', 'bot');
       } finally {
         mensagem.disabled = false;
         sendBtn.disabled = false;
