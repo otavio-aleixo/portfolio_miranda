@@ -1,1 +1,1743 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Miranda Izidro Estética | Beleza, Ciência e Autocuidado</title>
+  <meta name="description" content="Um projeto de futuro para a clínica de estética de Miranda Izidro: cuidado, ciência, beleza natural e atendimento acolhedor.">
+  <meta name="theme-color" content="#b98778">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+
+  <style>
+    :root {
+      --bg: #f8f4f0;
+      --bg-soft: #efe5de;
+      --paper: rgba(255, 255, 255, .82);
+      --paper-solid: #fffdfb;
+      --text: #302522;
+      --muted: #7b6a64;
+      --rose: #b98778;
+      --rose-dark: #8f5f53;
+      --blush: #e5c8bd;
+      --sage: #778476;
+      --gold: #c5a46d;
+      --line: rgba(87, 60, 52, .12);
+      --shadow: 0 28px 80px rgba(84, 55, 47, .14);
+      --radius-xl: 38px;
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --container: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 0% 0%, rgba(229, 200, 189, .55), transparent 30%),
+        radial-gradient(circle at 100% 15%, rgba(197, 164, 109, .18), transparent 25%),
+        linear-gradient(180deg, #fbf8f5, var(--bg));
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .32;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
+      z-index: -1;
+    }
+
+    ::selection {
+      background: var(--blush);
+      color: var(--text);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .serif {
+      font-family: "Italiana", serif;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 18px;
+      color: var(--rose-dark);
+      font-size: .77rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      max-width: 760px;
+      margin-bottom: 48px;
+    }
+
+    .section-title.center {
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .section-title.center .eyebrow::before {
+      display: none;
+    }
+
+    .section-title h2 {
+      font-family: "Italiana", serif;
+      font-size: clamp(2.7rem, 5.5vw, 5.5rem);
+      line-height: .98;
+      font-weight: 400;
+      letter-spacing: -.035em;
+    }
+
+    .section-title p {
+      margin-top: 20px;
+      color: var(--muted);
+      line-height: 1.85;
+      font-size: 1.02rem;
+    }
+
+    .nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 100;
+      transition: .3s ease;
+    }
+
+    .nav.scrolled {
+      background: rgba(250, 247, 244, .82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, .75);
+      box-shadow: 0 12px 40px rgba(75, 49, 42, .06);
+    }
+
+    .nav-inner {
+      min-height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-family: "Italiana", serif;
+      font-size: 1.35rem;
+      background: linear-gradient(135deg, var(--rose-dark), var(--rose));
+      box-shadow: 0 12px 26px rgba(143, 95, 83, .22);
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-family: "Italiana", serif;
+      font-size: 1.18rem;
+      font-weight: 400;
+      letter-spacing: .02em;
+    }
+
+    .brand-text small {
+      color: var(--muted);
+      font-size: .69rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      color: #5e4f4a;
+      font-size: .88rem;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -7px;
+      width: 0;
+      height: 1px;
+      background: var(--rose-dark);
+      transition: .25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn {
+      min-height: 52px;
+      padding: 0 24px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      color: white;
+      font-weight: 700;
+      font-size: .9rem;
+      background: linear-gradient(135deg, var(--rose-dark), var(--rose));
+      box-shadow: 0 16px 36px rgba(143, 95, 83, .25);
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 46px rgba(143, 95, 83, .33);
+    }
+
+    .btn.light {
+      background: rgba(255, 255, 255, .66);
+      color: var(--text);
+      border-color: rgba(83, 56, 48, .14);
+      box-shadow: none;
+      backdrop-filter: blur(10px);
+    }
+
+    .btn.whatsapp {
+      background: linear-gradient(135deg, #218c54, #2dbd70);
+      box-shadow: 0 16px 34px rgba(33, 140, 84, .23);
+    }
+
+    .menu-button {
+      display: none;
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .7);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 100svh;
+      padding: 128px 0 72px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "M";
+      position: absolute;
+      left: -3vw;
+      bottom: -15vw;
+      color: rgba(185, 135, 120, .06);
+      font-family: "Italiana", serif;
+      font-size: min(60vw, 860px);
+      line-height: .8;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.03fr .97fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      max-width: 760px;
+      font-family: "Italiana", serif;
+      font-weight: 400;
+      font-size: clamp(4rem, 8vw, 8.3rem);
+      line-height: .88;
+      letter-spacing: -.055em;
+    }
+
+    .hero h1 em {
+      color: var(--rose-dark);
+      font-style: normal;
+    }
+
+    .hero-lead {
+      max-width: 630px;
+      margin: 28px 0 32px;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.4vw, 1.15rem);
+      line-height: 1.85;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-note {
+      margin-top: 34px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .hero-note span {
+      display: flex;
+      margin-right: 2px;
+    }
+
+    .hero-note img {
+      width: 34px;
+      height: 34px;
+      margin-left: -9px;
+      border: 3px solid var(--bg);
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .hero-note img:first-child {
+      margin-left: 0;
+    }
+
+    .hero-visual {
+      min-height: 690px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-shape {
+      position: absolute;
+      width: min(500px, 90%);
+      aspect-ratio: .76;
+      border-radius: 48% 48% 24px 24px;
+      background:
+        linear-gradient(160deg, rgba(255,255,255,.6), rgba(229, 200, 189, .85)),
+        var(--blush);
+      transform: rotate(4deg);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-photo {
+      position: relative;
+      width: min(440px, 84%);
+      height: 610px;
+      z-index: 2;
+      overflow: hidden;
+      border-radius: 220px 220px 34px 34px;
+      border: 10px solid rgba(255,255,255,.62);
+      box-shadow: 0 34px 90px rgba(67, 43, 36, .2);
+    }
+
+    .hero-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(47, 34, 30, .22), transparent 38%);
+      pointer-events: none;
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .floating-card {
+      position: absolute;
+      z-index: 4;
+      padding: 16px 18px;
+      background: rgba(255, 255, 255, .82);
+      border: 1px solid rgba(255, 255, 255, .85);
+      border-radius: 20px;
+      box-shadow: 0 18px 50px rgba(75, 49, 42, .13);
+      backdrop-filter: blur(14px);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .floating-card i {
+      margin-right: 8px;
+      color: var(--rose-dark);
+    }
+
+    .floating-card strong {
+      display: block;
+      font-family: "Italiana", serif;
+      font-size: 1.12rem;
+      font-weight: 400;
+    }
+
+    .floating-card small {
+      color: var(--muted);
+    }
+
+    .floating-card.one {
+      top: 90px;
+      right: -12px;
+    }
+
+    .floating-card.two {
+      bottom: 108px;
+      left: -20px;
+      animation-delay: .7s;
+    }
+
+    .future-seal {
+      position: absolute;
+      right: 14px;
+      bottom: 30px;
+      z-index: 4;
+      width: 124px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 15px;
+      color: white;
+      background: var(--sage);
+      border: 8px solid rgba(255,255,255,.68);
+      box-shadow: 0 18px 45px rgba(67, 75, 66, .24);
+      transform: rotate(8deg);
+      font-size: .72rem;
+      line-height: 1.35;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    @keyframes float {
+      50% {
+        transform: translateY(-11px);
+      }
+    }
+
+    .marquee {
+      overflow: hidden;
+      border-block: 1px solid var(--line);
+      background: rgba(255, 255, 255, .38);
+    }
+
+    .marquee-track {
+      width: max-content;
+      padding: 18px 0;
+      display: flex;
+      gap: 40px;
+      animation: marquee 28s linear infinite;
+    }
+
+    .marquee span {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      color: var(--muted);
+      font-family: "Italiana", serif;
+      font-size: 1.12rem;
+      white-space: nowrap;
+    }
+
+    .marquee span::after {
+      content: "✦";
+      color: var(--gold);
+    }
+
+    @keyframes marquee {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .concept-photo-wrap {
+      position: relative;
+      padding: 24px 0 24px 24px;
+    }
+
+    .concept-photo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0 50px 0 0;
+      border-radius: var(--radius-xl);
+      background: var(--bg-soft);
+    }
+
+    .concept-photo {
+      position: relative;
+      height: 610px;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+    }
+
+    .concept-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .concept-caption {
+      position: absolute;
+      right: 10px;
+      bottom: 0;
+      z-index: 2;
+      max-width: 250px;
+      padding: 20px;
+      border-radius: 22px;
+      color: white;
+      background: rgba(48, 37, 34, .9);
+      box-shadow: 0 18px 45px rgba(48, 37, 34, .2);
+    }
+
+    .concept-caption i {
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .concept-copy h2 {
+      font-family: "Italiana", serif;
+      font-weight: 400;
+      font-size: clamp(3rem, 5vw, 5.7rem);
+      line-height: .98;
+      letter-spacing: -.04em;
+    }
+
+    .concept-copy > p {
+      margin-top: 24px;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+
+    .concept-list {
+      margin-top: 30px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .concept-item {
+      padding: 18px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.5);
+    }
+
+    .concept-item i {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--rose-dark);
+      background: rgba(229, 200, 189, .5);
+    }
+
+    .concept-item strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .concept-item p {
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.6;
+    }
+
+    .treatments {
+      position: relative;
+    }
+
+    .treatments::before {
+      content: "";
+      position: absolute;
+      inset: 8% 0 auto;
+      height: 70%;
+      background: linear-gradient(135deg, rgba(239,229,222,.74), rgba(255,255,255,.2));
+      z-index: -1;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service {
+      min-height: 390px;
+      padding: 32px;
+      border: 1px solid rgba(255,255,255,.85);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      background: rgba(255,255,255,.68);
+      box-shadow: 0 20px 54px rgba(83, 56, 48, .08);
+      backdrop-filter: blur(14px);
+      transition: .35s ease;
+    }
+
+    .service:hover {
+      transform: translateY(-9px);
+      box-shadow: 0 28px 65px rgba(83, 56, 48, .14);
+    }
+
+    .service::after {
+      content: "";
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      right: -90px;
+      bottom: -90px;
+      border-radius: 50%;
+      background: rgba(229, 200, 189, .3);
+      transition: .35s ease;
+    }
+
+    .service:hover::after {
+      transform: scale(1.35);
+    }
+
+    .service-number {
+      color: var(--rose-dark);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+    }
+
+    .service-icon {
+      width: 60px;
+      height: 60px;
+      margin: 35px 0 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--rose-dark);
+      font-size: 1.4rem;
+      background: var(--bg-soft);
+    }
+
+    .service h3 {
+      font-family: "Italiana", serif;
+      font-weight: 400;
+      font-size: 2rem;
+      line-height: 1.05;
+    }
+
+    .service p {
+      margin-top: 14px;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: .93rem;
+    }
+
+    .service small {
+      margin-top: auto;
+      padding-top: 22px;
+      color: var(--sage);
+      font-weight: 700;
+      position: relative;
+      z-index: 2;
+    }
+
+    .manifesto {
+      padding: 130px 0;
+      background:
+        linear-gradient(rgba(47, 37, 34, .82), rgba(47, 37, 34, .87)),
+        url("img/perfil2.png") center 25% / cover fixed;
+      color: white;
+      text-align: center;
+    }
+
+    .manifesto blockquote {
+      max-width: 930px;
+      margin: auto;
+      font-family: "Italiana", serif;
+      font-size: clamp(2.6rem, 5.5vw, 5.8rem);
+      line-height: 1.08;
+      letter-spacing: -.03em;
+    }
+
+    .manifesto p {
+      margin-top: 24px;
+      color: rgba(255,255,255,.7);
+    }
+
+    .journey-grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 70px;
+      align-items: start;
+    }
+
+    .journey-intro {
+      position: sticky;
+      top: 130px;
+    }
+
+    .journey-intro h2 {
+      font-family: "Italiana", serif;
+      font-size: clamp(3rem, 5vw, 5.6rem);
+      font-weight: 400;
+      line-height: .98;
+    }
+
+    .journey-intro p {
+      margin-top: 22px;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+
+    .journey-steps {
+      display: grid;
+      gap: 16px;
+    }
+
+    .journey-step {
+      min-height: 170px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 22px;
+      align-items: start;
+      border-radius: var(--radius-lg);
+      background: rgba(255,255,255,.62);
+      border: 1px solid rgba(255,255,255,.85);
+      box-shadow: 0 18px 50px rgba(83, 56, 48, .07);
+    }
+
+    .step-number {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--rose-dark);
+      font-family: "Italiana", serif;
+      font-size: 1.25rem;
+    }
+
+    .journey-step h3 {
+      font-family: "Italiana", serif;
+      font-size: 1.75rem;
+      font-weight: 400;
+    }
+
+    .journey-step p {
+      margin-top: 8px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .experience {
+      padding-top: 30px;
+    }
+
+    .experience-card {
+      padding: 64px;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 50px;
+      align-items: center;
+      border-radius: 46px;
+      color: white;
+      background:
+        radial-gradient(circle at 90% 0%, rgba(255,255,255,.13), transparent 28%),
+        linear-gradient(135deg, #302522, #5d433b);
+      box-shadow: 0 34px 90px rgba(48, 37, 34, .23);
+      overflow: hidden;
+    }
+
+    .experience-card h2 {
+      font-family: "Italiana", serif;
+      font-weight: 400;
+      font-size: clamp(3rem, 5vw, 5.4rem);
+      line-height: .98;
+    }
+
+    .experience-card p {
+      margin-top: 22px;
+      color: rgba(255,255,255,.7);
+      line-height: 1.85;
+    }
+
+    .experience-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+
+    .experience-item {
+      min-height: 128px;
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 22px;
+      background: rgba(255,255,255,.07);
+    }
+
+    .experience-item i {
+      color: var(--gold);
+      font-size: 1.2rem;
+    }
+
+    .experience-item strong {
+      display: block;
+      margin-top: 15px;
+    }
+
+    .experience-item span {
+      display: block;
+      margin-top: 5px;
+      color: rgba(255,255,255,.58);
+      font-size: .86rem;
+      line-height: 1.5;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr .9fr;
+      grid-template-rows: 280px 280px;
+      gap: 16px;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      min-height: 250px;
+      background: var(--bg-soft);
+    }
+
+    .gallery-item:first-child {
+      grid-row: span 2;
+    }
+
+    .gallery-item:nth-child(4) {
+      grid-column: span 2;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .7s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.055);
+    }
+
+    .gallery-item::after {
+      content: attr(data-label);
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      color: white;
+      background: rgba(48,37,34,.67);
+      backdrop-filter: blur(10px);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    .contact-card {
+      padding: 80px 40px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 50px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(229,200,189,.75), transparent 30%),
+        radial-gradient(circle at 90% 100%, rgba(197,164,109,.18), transparent 28%),
+        rgba(255,255,255,.66);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-card::before,
+    .contact-card::after {
+      content: "✦";
+      position: absolute;
+      color: rgba(185, 135, 120, .22);
+      font-size: 8rem;
+      font-family: serif;
+    }
+
+    .contact-card::before {
+      left: 4%;
+      top: 6%;
+    }
+
+    .contact-card::after {
+      right: 4%;
+      bottom: 2%;
+    }
+
+    .contact-card h2 {
+      max-width: 850px;
+      margin-inline: auto;
+      font-family: "Italiana", serif;
+      font-size: clamp(3rem, 6vw, 6.7rem);
+      font-weight: 400;
+      line-height: .94;
+    }
+
+    .contact-card p {
+      max-width: 650px;
+      margin: 24px auto 30px;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    footer {
+      padding: 42px 0 100px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: center;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      font-size: .86rem;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+    }
+
+    .footer-socials a {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,.64);
+      border: 1px solid var(--line);
+      transition: .25s ease;
+    }
+
+    .footer-socials a:hover {
+      color: white;
+      background: var(--rose-dark);
+      transform: translateY(-3px);
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 80;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 1.65rem;
+      background: linear-gradient(135deg, #218c54, #2dbd70);
+      box-shadow: 0 18px 42px rgba(33,140,84,.33);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .whatsapp-float::before {
+      content: "Conheça esse sonho";
+      position: absolute;
+      right: 74px;
+      width: max-content;
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: var(--text);
+      background: rgba(255,255,255,.9);
+      border: 1px solid rgba(255,255,255,.9);
+      box-shadow: 0 12px 34px rgba(75,49,42,.11);
+      font-size: .78rem;
+      font-weight: 700;
+      backdrop-filter: blur(10px);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .75s ease, transform .75s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .nav-links,
+      .nav > .container > .btn {
+        display: none;
+      }
+
+      .menu-button {
+        display: grid;
+        place-items: center;
+      }
+
+      .nav-links.open {
+        position: absolute;
+        top: 78px;
+        left: 20px;
+        right: 20px;
+        display: grid;
+        gap: 0;
+        padding: 14px;
+        border-radius: 22px;
+        background: rgba(255,255,255,.96);
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(255,255,255,.9);
+      }
+
+      .nav-links.open a {
+        padding: 14px;
+      }
+
+      .hero-grid,
+      .concept-grid,
+      .journey-grid,
+      .experience-card {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 125px;
+      }
+
+      .hero-copy {
+        text-align: center;
+      }
+
+      .hero-lead {
+        margin-inline: auto;
+      }
+
+      .hero-actions,
+      .hero-note {
+        justify-content: center;
+      }
+
+      .hero-visual {
+        min-height: 640px;
+      }
+
+      .concept-photo-wrap {
+        max-width: 650px;
+        margin-inline: auto;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .journey-intro {
+        position: static;
+      }
+
+      .experience-card {
+        padding: 50px 34px;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 350px 260px 260px;
+      }
+
+      .gallery-item:first-child {
+        grid-column: span 2;
+        grid-row: auto;
+      }
+
+      .gallery-item:nth-child(4) {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 660px) {
+      .container {
+        width: min(100% - 24px, var(--container));
+      }
+
+      .section {
+        padding: 74px 0;
+      }
+
+      .nav-inner {
+        min-height: 76px;
+      }
+
+      .brand-logo {
+        width: 42px;
+        height: 42px;
+      }
+
+      .brand-text strong {
+        font-size: 1.02rem;
+      }
+
+      .hero h1 {
+        font-size: clamp(3.55rem, 17vw, 5.5rem);
+      }
+
+      .hero-visual {
+        min-height: 515px;
+      }
+
+      .hero-photo {
+        height: 470px;
+        width: 82%;
+      }
+
+      .floating-card.one {
+        top: 42px;
+        right: 0;
+      }
+
+      .floating-card.two {
+        bottom: 40px;
+        left: 0;
+      }
+
+      .floating-card {
+        padding: 12px 14px;
+      }
+
+      .future-seal {
+        width: 102px;
+        right: 0;
+        bottom: 0;
+        font-size: .6rem;
+      }
+
+      .service-grid,
+      .experience-list {
+        grid-template-columns: 1fr;
+      }
+
+      .concept-photo {
+        height: 500px;
+      }
+
+      .journey-step {
+        grid-template-columns: 56px 1fr;
+        gap: 14px;
+        padding: 22px;
+      }
+
+      .step-number {
+        width: 50px;
+        height: 50px;
+      }
+
+      .manifesto {
+        padding: 90px 0;
+        background-attachment: scroll;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(4, 360px);
+      }
+
+      .gallery-item:first-child,
+      .gallery-item:nth-child(4) {
+        grid-column: auto;
+      }
+
+      .contact-card {
+        padding: 64px 20px;
+        border-radius: 34px;
+      }
+
+      .contact-actions .btn {
+        width: 100%;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .whatsapp-float::before {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#inicio" aria-label="Ir para o início">
+        <span class="brand-logo">
+          <img src="img/favicon.png" alt="" onerror="this.remove(); this.parentElement.textContent='MI';">
+        </span>
+        <span class="brand-text">
+          <strong>Miranda Izidro</strong>
+          <small>Estética & Autocuidado</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Menu principal">
+        <a href="#conceito">O projeto</a>
+        <a href="#cuidados">Cuidados</a>
+        <a href="#jornada">A jornada</a>
+        <a href="#experiencia">Experiência</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <a class="btn" href="#contato">
+        <i class="fa-regular fa-heart"></i>
+        Conhecer o projeto
+      </a>
+
+      <button class="menu-button" id="menuButton" aria-label="Abrir menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Um sonho para o futuro</span>
+          <h1>Beleza com <em>ciência</em>, cuidado e delicadeza.</h1>
+
+          <p class="hero-lead">
+            Um conceito de clínica criado para apresentar o futuro da farmacêutica Miranda Izidro na estética:
+            um espaço elegante, acolhedor e humano, pensado para valorizar a beleza natural de cada pessoa.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn" href="#conceito">
+              <i class="fa-solid fa-arrow-down-long"></i>
+              Descobrir esse sonho
+            </a>
+
+            <a class="btn light" href="#cuidados">
+              <i class="fa-solid fa-spa"></i>
+              Ver possibilidades
+            </a>
+          </div>
+
+          <div class="hero-note">
+            <span>
+              <img src="img/perfil1.png" alt="">
+              <img src="img/perfil2.png" alt="">
+            </span>
+            <p>Farmácia, pós-graduação em estética e um futuro cheio de possibilidades.</p>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-shape"></div>
+
+          <div class="hero-photo">
+            <img src="img/perfil1.png" alt="Miranda Izidro">
+          </div>
+
+          <div class="floating-card one">
+            <strong><i class="fa-solid fa-flask"></i> Ciência</strong>
+            <small>Conhecimento farmacêutico</small>
+          </div>
+
+          <div class="floating-card two">
+            <strong><i class="fa-regular fa-heart"></i> Acolhimento</strong>
+            <small>Cuidado de verdade</small>
+          </div>
+
+          <div class="future-seal">
+            Um projeto feito com carinho para o futuro
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Beleza natural</span>
+        <span>Ciência e segurança</span>
+        <span>Autocuidado</span>
+        <span>Atendimento acolhedor</span>
+        <span>Resultados elegantes</span>
+        <span>Beleza natural</span>
+        <span>Ciência e segurança</span>
+        <span>Autocuidado</span>
+        <span>Atendimento acolhedor</span>
+        <span>Resultados elegantes</span>
+      </div>
+    </div>
+
+    <section class="section" id="conceito">
+      <div class="container concept-grid">
+        <div class="concept-photo-wrap reveal">
+          <div class="concept-photo">
+            <img src="img/perfil2.png" alt="Miranda Izidro, farmacêutica e futura profissional da estética">
+          </div>
+
+          <div class="concept-caption">
+            <i class="fa-solid fa-quote-left"></i>
+            <p>Um lugar onde cada detalhe transmite calma, confiança e cuidado.</p>
+          </div>
+        </div>
+
+        <div class="concept-copy reveal">
+          <span class="eyebrow">A essência da marca</span>
+          <h2>Miranda, por inteiro.</h2>
+
+          <p>
+            Meiga, atenciosa e farmacêutica, Miranda leva para este projeto tudo o que combina com sua essência:
+            responsabilidade, sensibilidade, beleza e vontade de cuidar das pessoas. A futura pós-graduação em
+            estética representa um novo capítulo, unindo conhecimento técnico a um atendimento próximo e delicado.
+          </p>
+
+          <div class="concept-list">
+            <div class="concept-item">
+              <i class="fa-solid fa-user-doctor"></i>
+              <div>
+                <strong>Olhar profissional</strong>
+                <p>Uma proposta baseada em estudo, responsabilidade e avaliação individualizada.</p>
+              </div>
+            </div>
+
+            <div class="concept-item">
+              <i class="fa-solid fa-seedling"></i>
+              <div>
+                <strong>Beleza sem exageros</strong>
+                <p>Valorização dos traços naturais, da autoestima e do bem-estar.</p>
+              </div>
+            </div>
+
+            <div class="concept-item">
+              <i class="fa-solid fa-hands-holding-circle"></i>
+              <div>
+                <strong>Atendimento acolhedor</strong>
+                <p>Escuta, carinho e respeito em cada etapa da experiência.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section treatments" id="cuidados">
+      <div class="container">
+        <header class="section-title center reveal">
+          <span class="eyebrow">Possibilidades para o futuro</span>
+          <h2>Cuidados que combinam ciência e beleza.</h2>
+          <p>
+            Esta é uma apresentação conceitual. Os serviços poderão ser definidos no futuro conforme a formação,
+            as habilitações profissionais e as normas aplicáveis.
+          </p>
+        </header>
+
+        <div class="service-grid">
+          <article class="service reveal">
+            <span class="service-number">01 — FACIAL</span>
+            <div class="service-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <h3>Estética facial</h3>
+            <p>Protocolos pensados para luminosidade, hidratação, textura e valorização da beleza natural da pele.</p>
+            <small>Beleza leve e elegante</small>
+          </article>
+
+          <article class="service reveal">
+            <span class="service-number">02 — SKINCARE</span>
+            <div class="service-icon"><i class="fa-solid fa-droplet"></i></div>
+            <h3>Cuidados com a pele</h3>
+            <p>Avaliação cuidadosa e orientação para uma rotina de autocuidado mais consciente e personalizada.</p>
+            <small>Rotina que faz sentido</small>
+          </article>
+
+          <article class="service reveal">
+            <span class="service-number">03 — BEM-ESTAR</span>
+            <div class="service-icon"><i class="fa-solid fa-spa"></i></div>
+            <h3>Rituais de autocuidado</h3>
+            <p>Uma experiência tranquila, com atenção aos detalhes, conforto e momentos para desacelerar.</p>
+            <small>Tempo dedicado a você</small>
+          </article>
+
+          <article class="service reveal">
+            <span class="service-number">04 — CORPORAL</span>
+            <div class="service-icon"><i class="fa-solid fa-person-rays"></i></div>
+            <h3>Estética corporal</h3>
+            <p>Possíveis protocolos individualizados com foco em cuidado, bem-estar e harmonia corporal.</p>
+            <small>Respeito a cada corpo</small>
+          </article>
+
+          <article class="service reveal">
+            <span class="service-number">05 — CONSULTA</span>
+            <div class="service-icon"><i class="fa-regular fa-comments"></i></div>
+            <h3>Escuta e avaliação</h3>
+            <p>Antes de qualquer cuidado, uma conversa para compreender expectativas, rotina e objetivos.</p>
+            <small>Cada pessoa é única</small>
+          </article>
+
+          <article class="service reveal">
+            <span class="service-number">06 — EXPERIÊNCIA</span>
+            <div class="service-icon"><i class="fa-regular fa-gem"></i></div>
+            <h3>Atendimento exclusivo</h3>
+            <p>Um ambiente bonito e acolhedor, criado para que o cuidado comece antes mesmo do procedimento.</p>
+            <small>Do primeiro contato ao pós-cuidado</small>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="manifesto">
+      <div class="container reveal">
+        <blockquote>
+          “Não é sobre mudar quem você é. É sobre cuidar, valorizar e revelar a beleza que já existe.”
+        </blockquote>
+        <p>— Conceito Miranda Izidro Estética</p>
+      </div>
+    </section>
+
+    <section class="section" id="jornada">
+      <div class="container journey-grid">
+        <div class="journey-intro reveal">
+          <span class="eyebrow">O caminho</span>
+          <h2>Um sonho que começa com estudo.</h2>
+          <p>
+            Este portfólio imagina o que pode nascer da união entre a experiência de Miranda na farmácia,
+            sua sensibilidade e sua futura especialização na área estética.
+          </p>
+        </div>
+
+        <div class="journey-steps">
+          <article class="journey-step reveal">
+            <div class="step-number">01</div>
+            <div>
+              <h3>Base farmacêutica</h3>
+              <p>Conhecimento técnico, responsabilidade, atenção aos detalhes e compromisso com o cuidado em saúde.</p>
+            </div>
+          </article>
+
+          <article class="journey-step reveal">
+            <div class="step-number">02</div>
+            <div>
+              <h3>Especialização em estética</h3>
+              <p>Um próximo passo para ampliar conhecimentos e se preparar com segurança para atuar na área.</p>
+            </div>
+          </article>
+
+          <article class="journey-step reveal">
+            <div class="step-number">03</div>
+            <div>
+              <h3>Construção da identidade</h3>
+              <p>Uma marca delicada, moderna e profissional, com a personalidade da Miranda em cada detalhe.</p>
+            </div>
+          </article>
+
+          <article class="journey-step reveal">
+            <div class="step-number">04</div>
+            <div>
+              <h3>O espaço dos sonhos</h3>
+              <p>Uma clínica onde ciência, autoestima e acolhimento caminham juntos para criar experiências especiais.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section experience" id="experiencia">
+      <div class="container">
+        <div class="experience-card reveal">
+          <div>
+            <span class="eyebrow" style="color:#e5c8bd">Como seria a experiência</span>
+            <h2>Leve por fora. Cuidadosa em cada detalhe.</h2>
+            <p>
+              Da recepção ao acompanhamento, a ideia é que cada pessoa se sinta ouvida, respeitada e segura.
+              Um atendimento sem pressa, com explicações claras e uma atmosfera que transmite tranquilidade.
+            </p>
+          </div>
+
+          <div class="experience-list">
+            <div class="experience-item">
+              <i class="fa-solid fa-mug-hot"></i>
+              <strong>Recepção acolhedora</strong>
+              <span>Conforto desde a chegada.</span>
+            </div>
+
+            <div class="experience-item">
+              <i class="fa-regular fa-clipboard"></i>
+              <strong>Avaliação cuidadosa</strong>
+              <span>Olhar individual e responsável.</span>
+            </div>
+
+            <div class="experience-item">
+              <i class="fa-regular fa-lightbulb"></i>
+              <strong>Orientação clara</strong>
+              <span>Informação para escolhas conscientes.</span>
+            </div>
+
+            <div class="experience-item">
+              <i class="fa-regular fa-heart"></i>
+              <strong>Acompanhamento</strong>
+              <span>Cuidado que continua depois.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="galeria">
+      <div class="container">
+        <header class="section-title reveal">
+          <span class="eyebrow">Uma identidade com a cara dela</span>
+          <h2>Delicada, moderna e cheia de personalidade.</h2>
+        </header>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item reveal" data-label="Miranda Izidro">
+            <img src="img/perfil1.png" alt="Retrato de Miranda Izidro">
+          </figure>
+
+          <figure class="gallery-item reveal" data-label="Farmácia & ciência">
+            <img src="img/perfil2.png" alt="Miranda Izidro">
+          </figure>
+
+          <figure class="gallery-item reveal" data-label="Beleza natural">
+            <img src="img/perfil1.png" alt="Miranda Izidro">
+          </figure>
+
+          <figure class="gallery-item reveal" data-label="Um futuro especial">
+            <img src="img/perfil2.png" alt="Miranda Izidro">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contato">
+      <div class="container">
+        <div class="contact-card reveal">
+          <span class="eyebrow">Miranda Izidro Estética</span>
+          <h2>Talvez hoje seja uma ideia. Amanhã, pode ser o começo de algo lindo.</h2>
+          <p>
+            Este site foi criado como uma surpresa e uma forma de visualizar um sonho possível:
+            uma clínica com a delicadeza da Miranda, a segurança da ciência e muito carinho em cada detalhe.
+          </p>
+
+          <div class="contact-actions">
+            <a class="btn whatsapp"
+               href="https://wa.me/553598518644?text=Miranda%2C%20esse%20site%20foi%20feito%20com%20muito%20carinho%20para%20mostrar%20como%20seu%20sonho%20na%20est%C3%A9tica%20pode%20ficar%20lindo!%20%E2%9C%A8"
+               target="_blank"
+               rel="noopener">
+              <i class="fa-brands fa-whatsapp"></i>
+              Enviar para a Miranda
+            </a>
+
+            <a class="btn light" href="#inicio">
+              <i class="fa-solid fa-arrow-up"></i>
+              Voltar ao início
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a class="whatsapp-float"
+     href="https://wa.me/553598518644?text=Miranda%2C%20esse%20site%20foi%20feito%20com%20muito%20carinho%20para%20mostrar%20como%20seu%20sonho%20na%20est%C3%A9tica%20pode%20ficar%20lindo!%20%E2%9C%A8"
+     target="_blank"
+     rel="noopener"
+     aria-label="Enviar o projeto para Miranda pelo WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Miranda Izidro Estética — Um projeto de futuro feito com carinho.</p>
+
+      <div class="footer-socials">
+        <a href="https://www.tiktok.com/@mirandaizidro" target="_blank" rel="noopener" aria-label="TikTok da Miranda">
+          <i class="fa-brands fa-tiktok"></i>
+        </a>
+
+        <a href="https://wa.me/553598518644" target="_blank" rel="noopener" aria-label="WhatsApp da Miranda">
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById("nav");
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function updateNav() {
+      nav.classList.toggle("scrolled", window.scrollY > 18);
+    }
+
+    updateNav();
+    window.addEventListener("scroll", updateNav, { passive: true });
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (!entry.isIntersecting) return;
+
+        setTimeout(() => {
+          entry.target.classList.add("active");
+        }, Math.min(index * 70, 280));
+
+        revealObserver.unobserve(entry.target);
+      });
+    }, {
+      threshold: 0.13,
+      rootMargin: "0px 0px -30px"
+    });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+      revealObserver.observe(element);
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener("click", event => {
+        const targetId = anchor.getAttribute("href");
+
+        if (!targetId || targetId === "#") return;
+
+        const target = document.querySelector(targetId);
+
+        if (target) {
+          event.preventDefault();
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
